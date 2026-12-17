@@ -52,6 +52,7 @@ An interactive Python & Streamlit analytics dashboard exploring district-level h
 ```text
 Odisha-Data-Explorer/
 ├── .gitignore
+├── LICENSE                             # MIT License (original repository code & docs only)
 ├── pyproject.toml
 ├── requirements.txt
 ├── README.md
@@ -70,6 +71,7 @@ Odisha-Data-Explorer/
 │   └── charts.py                       # Reusable Plotly figure builders
 └── tests/
     ├── test_analytics.py
+    ├── test_app.py
     ├── test_charts.py
     └── test_data_loader.py
 ```
@@ -106,7 +108,7 @@ pytest -v
 Because NFHS data is not redistributed in this repository, you must obtain your own authorized local copy under MoHFW/IIPS terms (personal, educational, or research use):
 
 1. Obtain the Odisha NFHS-4 & NFHS-5 district factsheet data from an authorized source (such as the official IIPS/NFHS portal at [nfhsiips.in](https://www.nfhsiips.in/nfhsuser/index.php)) and place the district table at `data/raw/odisha_nfhs_districts_raw.csv` with columns: `state`, `district`, `Indicator`, `NFHS5`, `NFHS4`, `Flag_NFHS5`, `Flag_NFHS4`.
-   *(If you have verified permitted personal/educational use of the upstream extraction helper, you may alternatively run `python src/acquire_data.py --confirm-terms` locally.)*
+   *(Note: `src/acquire_data.py` downloads from the third-party `jvargh7/nfhs5_factsheets` GitHub extraction mirror—**not** an official MoHFW/IIPS endpoint. Only run `python src/acquire_data.py --confirm-terms` locally if you have independently confirmed that accessing that mirror complies with MoHFW/IIPS terms for your personal, educational, or research use.)*
 2. Clean and prepare `data/processed/odisha_nfhs_clean.csv`:
 
 ```bash
@@ -157,3 +159,10 @@ The findings below were computed locally on the 30-district × 104-indicator Odi
 ## Screenshots
 
 > Add screenshots of your running dashboard here before pushing to GitHub (e.g. `docs/screenshots/dashboard_overview.png` and `docs/screenshots/relationship_scatter.png`).
+
+---
+
+## License
+
+- **Project Code, Tests & Documentation:** Licensed under the [MIT License](LICENSE) (`Copyright (c) 2026 Palash Behura`).
+- **Exclusions:** This MIT License **strictly excludes** the NFHS-4 and NFHS-5 survey data, factsheet figures, and any third-party materials. All NFHS data remains the intellectual property of the **Ministry of Health and Family Welfare (MoHFW), Government of India**, and the **International Institute for Population Sciences (IIPS)**, Mumbai, and is governed by MoHFW/IIPS terms of use. Upstream extraction scripts in `jvargh7/nfhs5_factsheets` carry their own MIT License (`Copyright (c) 2020 Jithin Sam Varghese`) covering extraction software only.
