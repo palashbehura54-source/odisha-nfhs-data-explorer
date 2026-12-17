@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Environment variables & Streamlit local secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local NFHS datasets (not redistributed publicly)
+data/raw/*.csv
+data/processed/*.csv
+
+# Temporary / scratch files
+*.tmp
+*.log
